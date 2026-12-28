@@ -1,0 +1,30 @@
+package com.gridweaver.telemetry.service;
+
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Service;
+
+import com.gridweaver.telemetry.model.Telemetry;
+
+@Service
+public class TelemetryService {
+
+    @Async
+    public void processTelemetry(Telemetry telemetry) {
+
+        System.out.println(
+            "Processing telemetry from node: " + telemetry.getNodeId()
+        );
+
+        System.out.println(
+            "Power Output: " + telemetry.getPowerOutput()
+        );
+
+        System.out.println(
+            "Battery Level: " + telemetry.getBatteryLevel()
+        );
+
+        System.out.println(
+            "Grid Load: " + telemetry.getGridLoad()
+        );
+    }
+}
