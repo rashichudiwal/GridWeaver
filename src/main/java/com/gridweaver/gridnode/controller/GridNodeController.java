@@ -11,7 +11,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/api/grid-nodes")
+
 public class GridNodeController {
 
     private final GridNodeService gridNodeService;
