@@ -5,11 +5,20 @@ public class LoginResponse {
     private String name;
     private String email;
     private String role;
+    private String token;
+    private String tokenType;
 
-    public LoginResponse(String name, String email, String role) {
+    public LoginResponse(
+            String name,
+            String email,
+            String role,
+            String token) {
+
         this.name = name;
         this.email = email;
         this.role = role;
+        this.token = token;
+        this.tokenType = "Bearer";
     }
 
     public String getName() {
@@ -22,5 +31,13 @@ public class LoginResponse {
 
     public String getRole() {
         return role;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public String getTokenType() {
+        return tokenType;
     }
 }

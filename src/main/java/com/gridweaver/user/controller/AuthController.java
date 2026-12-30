@@ -27,10 +27,13 @@ public class AuthController {
                 request.getPassword()
         );
 
+        String token = authService.generateToken(user);
+
         LoginResponse response = new LoginResponse(
                 user.getName(),
                 user.getEmail(),
-                user.getRole()
+                user.getRole(),
+                token
         );
 
         return ResponseEntity.ok(response);
