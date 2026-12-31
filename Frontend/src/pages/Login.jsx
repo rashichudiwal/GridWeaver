@@ -27,8 +27,13 @@ const handleLogin = async (event) => {
         navigate('/dashboard')
 
     } catch (err) {
-        setError('Invalid email or password. Please try again.')
-    }
+    console.error(
+        'Login failed:',
+        err.response?.status,
+        err.response?.data || err.message
+    )
+    setError('Login failed. Please check the browser console.')
+   }
 }
 
   return (

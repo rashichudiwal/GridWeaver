@@ -1,0 +1,8 @@
+CREATE TABLE telemetry (
+    id BIGSERIAL PRIMARY KEY,
+    node_id VARCHAR(100) NOT NULL,
+    power_output DOUBLE PRECISION NOT NULL,
+    battery_level DOUBLE PRECISION NOT NULL,
+    grid_load DOUBLE PRECISION NOT NULL,
+    timestamp TIMESTAMP NOT NULL
+);

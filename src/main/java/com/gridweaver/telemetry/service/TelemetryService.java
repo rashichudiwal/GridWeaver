@@ -11,9 +11,9 @@ public class TelemetryService {
     @Async
     public void processTelemetry(Telemetry telemetry) {
 
-        System.out.println(
-            "Processing telemetry from node: " + telemetry.getNodeId()
-        );
+    	System.out.println(
+    		 "Processing telemetry from node: " + telemetry.getGridNode().getNodeName()
+    		);
 
         System.out.println(
             "Power Output: " + telemetry.getPowerOutput()

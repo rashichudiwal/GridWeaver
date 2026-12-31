@@ -26,13 +26,22 @@ public class AuthService {
 
     public AppUser login(String email, String password) {
 
+        System.out.println("LOGIN DEBUG: Checking email");
+
         AppUser user = appUserRepository.findByEmail(email)
-                .orElseThrow(() ->
-                        new RuntimeException("Invalid email or password"));
+                .orElseThrow(() -> {
+                    System.out.println("LOGIN DEBUG: Email not found");
+                    return new RuntimeException("Invalid email or password");
+                });
+
+        System.out.println("LOGIN DEBUG: Email found");
 
         if (!passwordEncoder.matches(password, user.getPassword())) {
+            System.out.println("LOGIN DEBUG: Password does not match");
             throw new RuntimeException("Invalid email or password");
         }
+
+        System.out.println("LOGIN DEBUG: Password matched");
 
         return user;
     }
