@@ -13,6 +13,10 @@ import com.gridweaver.gridnode.repository.GridNodeRepository;
 import com.gridweaver.gridnode.model.GridNode;
 import com.gridweaver.telemetry.dto.TelemetryResponse;
 import org.springframework.transaction.annotation.Transactional;
+import com.gridweaver.telemetry.service.TelemetryService;
+import com.gridweaver.batterystate.BatteryStateService;
+import com.gridweaver.batterystate.BatteryEvent;
+import com.gridweaver.batterystate.BatteryState;
 import java.util.List;
 
 @RestController
@@ -21,13 +25,19 @@ public class TelemetryController {
 
 	private final TelemetryRepository telemetryRepository;
 	private final GridNodeRepository gridNodeRepository;
+	private final TelemetryService telemetryService;
+	private final BatteryStateService batteryStateService;
 
 	public TelemetryController(
 	        TelemetryRepository telemetryRepository,
-	        GridNodeRepository gridNodeRepository) {
+	        GridNodeRepository gridNodeRepository,
+	        TelemetryService telemetryService,
+	        BatteryStateService batteryStateService) {
 
 	    this.telemetryRepository = telemetryRepository;
 	    this.gridNodeRepository = gridNodeRepository;
+	    this.telemetryService = telemetryService;
+	    this.batteryStateService = batteryStateService;
 	}
     
     @PreAuthorize("hasAnyRole(T(com.gridweaver.security.Roles).ADMIN, T(com.gridweaver.security.Roles).OPERATOR)")
@@ -44,7 +54,23 @@ public class TelemetryController {
         telemetry.setTimestamp(LocalDateTime.now());
 
         Telemetry savedTelemetry = telemetryRepository.save(telemetry);
+        
+        telemetryService.processTelemetry(savedTelemetry);
+        BatteryEvent event = batteryStateService.determineEvent(
+                savedTelemetry.getGridLoad()
+        );
 
+        BatteryState nextState = batteryStateService.determineNextState(
+                savedTelemetry.getGridNode().getBatteryState(),
+                event
+        );
+
+        gridNode.setBatteryState(nextState);
+        gridNodeRepository.save(gridNode);
+        
+        System.out.println("Battery Event: " + event);
+        System.out.println("Battery State: " + nextState);
+        
         return "Telemetry saved successfully with ID: " + savedTelemetry.getId();
     }
     

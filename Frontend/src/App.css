@@ -361,6 +361,82 @@ main h2 {
   gap: 12px;
 }
 
+.grid-node-form-container {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  max-width: 850px;
+  margin: 20px auto;
+}
+
+.grid-node-form-container h3 {
+  font-size: 22px;
+  color: #1e293b;
+  margin-bottom: 25px;
+}
+
+.grid-node-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.grid-node-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grid-node-form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.grid-node-form input,
+.grid-node-form select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
+.grid-node-form input:focus,
+.grid-node-form select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.grid-node-form .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.grid-node-form .form-actions button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #2563eb;
+  color: white;
+}
+
+.grid-node-form .form-actions button:last-child {
+  background: #64748b;
+}
+
+@media (max-width: 600px) {
+  .grid-node-form {
+    grid-template-columns: 1fr;
+  }
+}
+
 .back-button {
   padding: 11px 18px;
   background: #0f172a;
@@ -425,4 +501,176 @@ main h2 {
   margin-top: 18px;
   color: #166534;
   font-weight: 600;
+}
+
+/* Telemetry History */
+.telemetry-history-container {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin-top: 25px;
+}
+
+.telemetry-history-container .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.table-container th,
+.table-container td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.table-container th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 600;
+}
+
+.table-container td {
+  color: #475569;
+  font-size: 14px;
+}
+
+.table-container tbody tr:hover {
+  background: #f8fafc;
+}
+.telemetry-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edit-button,
+.delete-button {
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-button {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.delete-button {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.edit-button:hover {
+  background: #bfdbfe;
+}
+
+.delete-button:hover {
+  background: #fecaca;
+}
+.add-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: #000102;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background-color: #010616;
+}
+.nodes-message {
+  margin-top: 18px;
+  color: #166534;
+  font-weight: 600;
+}
+.edit-button {
+  margin-right: 8px;
+}
+/* Delete Success Popup */
+.success-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.success-popup {
+  background: #ffffff;
+  width: 380px;
+  max-width: 90%;
+  padding: 30px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.success-popup-icon {
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  font-size: 32px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-popup h3 {
+  color: #1e293b;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.success-popup p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.success-popup button {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.success-popup button:hover {
+  background: #15803d;
 }

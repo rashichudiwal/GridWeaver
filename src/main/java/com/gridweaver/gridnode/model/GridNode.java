@@ -1,7 +1,7 @@
 package com.gridweaver.gridnode.model;
 
 import java.time.LocalDateTime;
-
+import com.gridweaver.batterystate.BatteryState;
 import jakarta.persistence.*;
 
 @Entity
@@ -21,7 +21,11 @@ public class GridNode {
     private double powerOutput;
 
     private double batteryLevel;
-
+    
+    @Enumerated(EnumType.STRING)
+    @Column(name = "battery_state", nullable = false)
+    private BatteryState batteryState = BatteryState.IDLE;
+    
     private String status;
 
     private LocalDateTime createdAt;
@@ -76,6 +80,14 @@ public class GridNode {
 		this.batteryLevel = batteryLevel;
 	}
 
+	public BatteryState getBatteryState() {
+	    return batteryState;
+	}
+
+	public void setBatteryState(BatteryState batteryState) {
+	    this.batteryState = batteryState;
+	}
+	
 	public String getStatus() {
 		return status;
 	}

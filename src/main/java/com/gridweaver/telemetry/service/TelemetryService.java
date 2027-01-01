@@ -8,9 +8,13 @@ import com.gridweaver.telemetry.model.Telemetry;
 @Service
 public class TelemetryService {
 
-    @Async
+	@Async("taskExecutor")
     public void processTelemetry(Telemetry telemetry) {
 
+		System.out.println(
+		        "Virtual Thread: " + Thread.currentThread().isVirtual()
+		    );
+		
     	System.out.println(
     		 "Processing telemetry from node: " + telemetry.getGridNode().getNodeName()
     		);

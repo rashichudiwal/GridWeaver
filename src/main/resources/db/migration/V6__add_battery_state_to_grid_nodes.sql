@@ -1,0 +1,2 @@
+ALTER TABLE grid_nodes
+ADD COLUMN battery_state VARCHAR(30) NOT NULL DEFAULT 'IDLE';
